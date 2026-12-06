@@ -71,7 +71,8 @@ jobs:
             'Jvedio-WPF/Jvedio/Core/Crawler/Extra/AvmooCrawler/AvmooCrawler.csproj',
             'Jvedio-WPF/Jvedio/Core/Crawler/Extra/JavmenuCrawler/JavmenuCrawler.csproj',
             'Jvedio-WPF/Jvedio/Core/Crawler/Extra/MinnanoavCrawler/MinnanoavCrawler.csproj',
-            'Jvedio-WPF/Jvedio/Core/Crawler/Extra/JavdatabaseCrawler/JavdatabaseCrawler.csproj'
+            'Jvedio-WPF/Jvedio/Core/Crawler/Extra/JavdatabaseCrawler/JavdatabaseCrawler.csproj',
+            'Jvedio-WPF/Jvedio/Core/Crawler/Extra/AvwikiCrawler/AvwikiCrawler.csproj'
           )
           foreach ($project in $projects) {
             msbuild $project /t:Rebuild /p:Configuration=Release /p:TargetFrameworkRootPath="$refs" /p:LangVersion=9.0 /nologo /v:minimal
