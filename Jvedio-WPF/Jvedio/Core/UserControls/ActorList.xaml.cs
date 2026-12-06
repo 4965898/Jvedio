@@ -1132,7 +1132,7 @@ nameof(ViewMode), typeof(bool), typeof(ActorList), new PropertyMetadata(false));
 
             int result = Jvedio.Core.Tasks.ActorScrapeManager.EnqueueManual(targets);
             if (result < 0)
-                MessageNotify.Warning("尚未启用演员资料源：请在「选项 → 同步信息」中启用 JAVDatabase(推荐)或 MinnanoAV 后重试");
+                MessageNotify.Warning("尚未启用演员资料源：请在「选项 → 同步信息」中启用 JAVDatabase(推荐)、AV-Wiki 或 MinnanoAV 后重试");
             else if (result == 0)
                 MessageNotify.Info("所选演员已在补齐队列中");
             else
@@ -1240,7 +1240,7 @@ nameof(ViewMode), typeof(bool), typeof(ActorList), new PropertyMetadata(false));
         {
             int result = Jvedio.Core.Tasks.ActorScrapeManager.EnqueueAllLibrary();
             if (result < 0)
-                MessageNotify.Warning("尚未启用演员资料源：请在「选项 → 同步信息」中启用 JAVDatabase(推荐)或 MinnanoAV 后重试");
+                MessageNotify.Warning("尚未启用演员资料源：请在「选项 → 同步信息」中启用 JAVDatabase(推荐)、AV-Wiki 或 MinnanoAV 后重试");
             else if (result == 0)
                 MessageNotify.Info("库内没有可入队的演员");
             else

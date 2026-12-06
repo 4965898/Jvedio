@@ -70,7 +70,7 @@ namespace Jvedio.Core.Tasks
 
                     (PluginMetaData metaData, CrawlerServer server) = FindActorPlugin();
                     if (metaData == null || server == null) {
-                        Message = "未找到可用的演员资料源：请在「选项 → 同步信息」启用 JAVDatabase 或 MinnanoAV 源";
+                        Message = "未找到可用的演员资料源：请在「选项 → 同步信息」启用 JAVDatabase、AV-Wiki 或 MinnanoAV 源";
                         App.Logger.Error(Message);
                         FinalizeWithCancel();
                         StatusText = Message;
@@ -261,7 +261,20 @@ namespace Jvedio.Core.Tasks
                 return (_ActorPluginMeta, _ActorPluginServer);
             if (CrawlerManager.PluginMetaDatas == null)
                 return (null, null);
-            foreach (PluginMetaData metaData in CrawlerManager.PluginMetaDatas.Where(arg => arg.Enabled)) {
+            // 多源同时启用时按明确优先序选择（与提示文案一致），而非目录枚举顺序
+            IEnumerable<PluginMetaData> metas = CrawlerManager.PluginMetaDatas.Where(arg => arg.Enabled && arg != null);
+            string[] preferredOrder = new[] { "crawler/javdatabase", "crawler/avwiki", "crawler/minnanoav" };
+            List<PluginMetaData> ordered = new List<PluginMetaData>();
+            foreach (string id in preferredOrder) {
+                PluginMetaData match = metas.FirstOrDefault(arg =>
+                    arg.PluginID != null && arg.PluginID.Equals(id, StringComparison.OrdinalIgnoreCase));
+                if (match != null && !ordered.Contains(match))
+                    ordered.Add(match);
+            }
+            foreach (PluginMetaData rest in metas)
+                if (!ordered.Contains(rest))
+                    ordered.Add(rest);
+            foreach (PluginMetaData metaData in ordered) {
                 if (string.IsNullOrEmpty(metaData.PluginID))
                     continue;
                 CrawlerServer server = ConfigManager.ServerConfig?.CrawlerServers?.FirstOrDefault(arg =>

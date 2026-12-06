@@ -1,0 +1,15 @@
+{
+  "PluginMetaData": {
+    "PluginName": "AV-Wiki 演员资料",
+    "PluginType": 0,
+    "Reboot": true,
+    "Authors": [{ "Name": "chao" }],
+    "ReleaseNotes": {
+      "Files": ["./AvwikiCrawler.dll"],
+      "Version": "1.0.0",
+      "Date": "2026-12-07",
+      "Desc": "AV-Wiki 演员资料自动补齐（身高/三围/罩杯/生日/罗马字）",
+      "KeyWords": [{ "Key": "类别", "Value": "爬虫" }]
+    }
+  }
+}

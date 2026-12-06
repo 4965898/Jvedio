@@ -19,6 +19,7 @@ $avmooDll = Join-Path $repoRoot 'Jvedio-WPF\Jvedio\Core\Crawler\Extra\AvmooCrawl
 $javmenuDll = Join-Path $repoRoot 'Jvedio-WPF\Jvedio\Core\Crawler\Extra\JavmenuCrawler\bin\Release\JavmenuCrawler.dll'
 $minnanoavDll = Join-Path $repoRoot 'Jvedio-WPF\Jvedio\Core\Crawler\Extra\MinnanoavCrawler\bin\Release\MinnanoavCrawler.dll'
 $javdatabaseDll = Join-Path $repoRoot 'Jvedio-WPF\Jvedio\Core\Crawler\Extra\JavdatabaseCrawler\bin\Release\JavdatabaseCrawler.dll'
+$avwikiDll = Join-Path $repoRoot 'Jvedio-WPF\Jvedio\Core\Crawler\Extra\AvwikiCrawler\bin\Release\AvwikiCrawler.dll'
 $stage = Join-Path $artifacts ('.stage-' + [guid]::NewGuid().ToString('N'))
 $package = Join-Path $stage ('Jvedio-' + $Version)
 $zip = Join-Path $artifacts ('Jvedio-' + $Version + '.zip')
@@ -32,7 +33,7 @@ function Assert-StagePath([string]$Path) {
     }
 }
 
-foreach ($path in @($source, $compressionDll, $pluginAssets, $busDll, $dbDll, $libraryDll, $avmooDll, $javmenuDll, $minnanoavDll, $javdatabaseDll)) {
+foreach ($path in @($source, $compressionDll, $pluginAssets, $busDll, $dbDll, $libraryDll, $avmooDll, $javmenuDll, $minnanoavDll, $javdatabaseDll, $avwikiDll)) {
     if (-not (Test-Path -LiteralPath $path)) {
         throw "Required release input is missing: $path"
     }
@@ -97,6 +98,7 @@ try {
     Copy-Item -LiteralPath $javmenuDll -Destination (Join-Path $crawlerDest 'javmenu\JavmenuCrawler.dll') -Force
     Copy-Item -LiteralPath $minnanoavDll -Destination (Join-Path $crawlerDest 'minnanoav\MinnanoavCrawler.dll') -Force
     Copy-Item -LiteralPath $javdatabaseDll -Destination (Join-Path $crawlerDest 'javdatabase\JavdatabaseCrawler.dll') -Force
+Copy-Item -LiteralPath $avwikiDll -Destination (Join-Path $crawlerDest 'avwiki\AvwikiCrawler.dll') -Force
 
     # 修复五兜底：各插件目录的依赖解析链不含根目录 Newtonsoft，逐目录补拷
     foreach ($pluginDir in @('bus', 'db', 'avmoo', 'javmenu', 'minnanoav', 'javdatabase')) {
@@ -119,6 +121,7 @@ try {
         'plugins\crawlers\javmenu\main.json', 'plugins\crawlers\javmenu\JavmenuCrawler.dll',
         'plugins\crawlers\minnanoav\main.json', 'plugins\crawlers\minnanoav\MinnanoavCrawler.dll',
         'plugins\crawlers\javdatabase\main.json', 'plugins\crawlers\javdatabase\JavdatabaseCrawler.dll',
+        'plugins\crawlers\avwiki\main.json', 'plugins\crawlers\avwiki\AvwikiCrawler.dll',
         'plugins\crawlers\bus\Newtonsoft.Json.dll',
         'plugins\crawlers\javdatabase\Newtonsoft.Json.dll',
         'plugins\crawlers\db\Newtonsoft.Json.dll'

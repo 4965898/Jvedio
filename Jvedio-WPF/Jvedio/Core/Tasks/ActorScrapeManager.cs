@@ -515,12 +515,12 @@ namespace Jvedio.Core.Tasks
 
         #endregion
 
-        // 支持任意一个演员资料源(JAVDatabase 优先,MinnanoAV 兜底)
+        // 支持任意一个演员资料源(JAVDatabase 优先,AV-Wiki/MinnanoAV 兜底)
         private static bool HasEnabledActorSource()
         {
             if (CrawlerManager.PluginMetaDatas == null || ConfigManager.ServerConfig?.CrawlerServers == null)
                 return false;
-            foreach (string id in new[] { "crawler/javdatabase", "crawler/minnanoav" }) {
+            foreach (string id in new[] { "crawler/javdatabase", "crawler/avwiki", "crawler/minnanoav" }) {
                 bool pluginOn = CrawlerManager.PluginMetaDatas.Any(arg => arg != null && arg.Enabled &&
                     arg.PluginID != null && arg.PluginID.Equals(id, StringComparison.OrdinalIgnoreCase));
                 bool sourceOn = ConfigManager.ServerConfig.CrawlerServers.Any(arg => arg != null && arg.Enabled &&

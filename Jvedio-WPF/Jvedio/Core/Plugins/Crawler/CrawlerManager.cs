@@ -90,6 +90,7 @@ namespace Jvedio.Core.Plugins.Crawler
                     { "javmenu", "https://javmenu.com" },
                     { "minnanoav", "https://www.minnano-av.com" },
                     { "javdatabase", "https://www.javdatabase.com" },
+                    { "avwiki", "https://av-wiki.net" },
                 };
                 bool changed = false;
                 // 清理 6.0.0.5 首个构建用错格式（Crawler.avmoo 点号写法）播种出的死行：
