@@ -742,7 +742,7 @@ namespace Jvedio.Core.Net
                     try {
                         Jvedio.Core.Tasks.SubtitleTaskManager.EnqueueAuto(videoMapper.SelectVideoByID(DataID));
                     } catch (Exception subEx) {
-                        Logger.Error($"自动下载字幕入队失败：{subEx.Message}");
+                        Logger.Error($"自动下载字幕入队失败：{subEx}");
                     }
                 }
 

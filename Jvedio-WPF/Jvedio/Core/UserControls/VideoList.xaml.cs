@@ -1068,16 +1068,20 @@ namespace Jvedio.Core.UserControls
         private long GetIDFromMenuItem(object sender, int depth = 0)
         {
             MenuItem mnu = sender as MenuItem;
+            if (mnu == null)
+                return -1;
             ContextMenu contextMenu = null;
             if (depth == 0) {
                 contextMenu = mnu.Parent as ContextMenu;
             } else {
                 MenuItem _mnu = mnu.Parent as MenuItem;
-                contextMenu = _mnu.Parent as ContextMenu;
+                contextMenu = _mnu?.Parent as ContextMenu;
             }
+            if (contextMenu == null)
+                return -1;
 
             FrameworkElement ele = contextMenu.PlacementTarget as FrameworkElement;
-            if (ele.Tag is Video video)
+            if (ele?.Tag is Video video)
                 return video.DataID;
             return -1;
         }
@@ -1798,7 +1802,9 @@ namespace Jvedio.Core.UserControls
         /// </summary>
         private void BatchEdit(object sender, RoutedEventArgs e)
         {
-            HandleMenuSelected(sender, 1);
+            // 顶级菜单项（VideoList.xaml 中 BatchEdit 直接挂在 ContextMenu 下），depth 必须为 0；
+            // 曾误传 1 → GetIDFromMenuItem 把 Parent 当子菜单 → null 引用崩溃
+            HandleMenuSelected(sender);
             List<Video> videos = vieModel?.SelectedVideo?.ToList();
             if (videos == null || videos.Count == 0) {
                 MessageNotify.Info(LangManager.GetValueByKey("BatchEditNoSelection"));

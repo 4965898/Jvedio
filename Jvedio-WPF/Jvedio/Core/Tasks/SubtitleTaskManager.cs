@@ -256,7 +256,9 @@ namespace Jvedio.Core.Tasks
             }
             SaveTasksToFile();
             try {
-                base.AddTask(task);
+                // 任务页打开后 CurrentTasks 被 CollectionView 绑定，跨线程 Add 会抛
+                // 「不支持从调度程序线程以外的线程对 SourceCollection 进行更改」——统一切回 UI 线程
+                RunOnUI(() => base.AddTask(task));
             } catch {
                 task.onCompleted -= OnTaskPersistCompleted;
                 if (task is SubtitleTask failedTask) {
@@ -267,6 +269,16 @@ namespace Jvedio.Core.Tasks
                 }
                 throw;
             }
+        }
+
+        private void RunOnUI(Action action)
+        {
+            System.Windows.Threading.Dispatcher dispatcher = System.Windows.Application.Current?.Dispatcher;
+            // 无 WPF Application（测试/退出流程）或已在 UI 线程：直接执行
+            if (dispatcher == null || dispatcher.CheckAccess() || dispatcher.HasShutdownStarted)
+                action();
+            else
+                dispatcher.Invoke(action);
         }
 
         public new void AddTaskFront(AbstractTask task)
@@ -282,7 +294,7 @@ namespace Jvedio.Core.Tasks
             }
             SaveTasksToFile();
             try {
-                base.AddTaskFront(task);
+                RunOnUI(() => base.AddTaskFront(task));
             } catch {
                 task.onCompleted -= OnTaskPersistCompleted;
                 if (task is SubtitleTask failedTask) {
