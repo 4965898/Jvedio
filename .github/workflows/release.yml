@@ -131,7 +131,9 @@ jobs:
             git push origin "refs/tags/$tag"
             if ($LASTEXITCODE -ne 0) { throw 'Could not push release tag.' }
           } else {
-            git fetch origin "refs/tags/$tag:refs/tags/$tag"
+            # PowerShell 会把 "refs/tags/$tag:refs/tags/$tag" 的 "$tag:refs" 当作用域变量解析成空值，
+            # 生成畸形 refspec "refs/tags//tags/x" 导致 fetch 失败——用反引号转义冒号前的 $tag
+            git fetch origin "refs/tags/`$tag`:refs/tags/`$tag"
             if ($LASTEXITCODE -ne 0) { throw 'Could not fetch release tag.' }
           }
 
