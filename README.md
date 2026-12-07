@@ -146,58 +146,11 @@
 | 6.0.0.15（Jvedio30.10，发布版） | 2026-12-06 | 修复定时增量扫描时自动下载字幕任务一直处于等待状态：刮削完成后字幕任务在后台线程入队，若字幕任务页打开过（列表已被界面绑定），跨线程添加会抛异常导致任务残留但永不执行；现统一在界面线程入队，并让入队失败日志记录完整堆栈。修复影片库单个影片右键「批量编辑」直接报 NullReferenceException：该菜单项是顶级菜单项却按子菜单层级取目标，现改为正确层级并为取值函数补空值防护。发布完整 ZIP 与同版 EXE。 |
 | 6.0.0.16（Jvedio30.11，发布版） | 2026-12-07 | 演员资料补齐新增 AV-Wiki 源（av-wiki.net）：按演员出演影片的番号站内搜索定位演员页，解析身高、三围、罩杯、生日、罗马字名与头像（只补空字段，不覆盖已有资料）；番号搜索无结果时自动按演员名站内搜索兜底，多位合演按名字精确消歧；站点仅接受 TLS 1.2，已内置兼容。多源同时启用时按 JAVDatabase → AV-Wiki → MinnanoAV 顺序择优。新增源默认关闭，需在「选项 → 同步信息」勾选启用。发布完整 ZIP 与同版 EXE。 |
 
-# 版本计划
-
----
-
-<img src="https://s1.ax1x.com/2023/03/26/ppseG9K.png" alt="x8MJaj.png" style="zoom:80%;" />
-
----
-
-<img src="https://s1.ax1x.com/2023/03/26/ppseM7R.png" alt="x8MJaj.png" style="zoom:80%;" />
-
-
-
-
-
-
-
-
 # 软件特性
 
 ## 浏览器剪藏
 
-独立的 Jvedio Connector Chrome 插件支持 JavBus、JavDB、JAVLibrary。列表页可勾选多个番号与页面已有图片保存到指定影片库；详情页可剪藏详细资料并记住目标库。封面、预览图、演员图和预览视频可分别设置，缺少来源或下载失败会提示。软件接收设置位于“选项 → 扫描与导入 → 浏览器剪藏”。插件 ZIP 随 [GitHub Release](https://github.com/4965898/Jvedio/releases/latest) 发布，通过 Chrome 开发者模式加载；安装方法与当前范围见 [browser-extension/README.md](browser-extension/README.md)。批量完整资料补齐暂缓，图片支持受网站实际提供的链接和访问状态限制。
-
-**2026-10-15 正式发布：Jvedio 5.4.1.73（Jvedio29.81）与 Connector 0.2.5。** 三站列表旁“＋Jvedio”累计勾选零散影片，挑选完成后打开窗口，点击“保存所选 X 个番号”统一入库；重复点击不重复添加，卡片与窗口选择同步。选择仅限本页：瀑布流追加保留，手动翻页、刷新及关闭窗口清空。自动下拉多选“筛选器 → 标记”的已有 AV、套路直播、其他等标记并真实写入，详情页免弹窗一键保存、图片/视频、可移动缩放且非全局置顶的小窗口均保留。请更新桌面端与插件；已安装 0.2.4 配套预览 EXE 的也可继续使用其标记接口。下载和安装见 [5.4.1.73 发布说明](docs/releases/5.4.1.73.md) 与插件 README。
-
-发布核验：[GitHub Actions 构建与发布通过](https://github.com/4965898/Jvedio/actions/runs/38739295333)，[发布页](https://github.com/4965898/Jvedio/releases/tag/5.4.1.73) 的 EXE、完整 ZIP 与 Connector ZIP 均已下载校验；完整包内外 EXE 一致，软件升级源已同步至 5.4.1.73。
-
-**2026-10-15 正式发布：Jvedio 6.0.0.0（Jvedio30.1）与 Connector 0.2.6。** 软件自接手维护以来大幅重构、功能大幅增强，版本号自此定为 6.0，后续迭代从 6.0 开始。本版桌面端行为与 5.4.1.73 一致，随版发布 Connector 0.2.6：“＋Jvedio”选中影片后，再次点击同一张卡片即取消勾选，误点不必再到窗口里查找；卡片与窗口选择双向同步，瀑布流、清空规则与统一保存流程不变。请更新桌面端与插件；已安装 0.2.4 配套预览 EXE 或 5.4.1.73 正式版的也可只更新插件。下载和安装见 [6.0.0.0 发布说明](docs/releases/6.0.0.0.md) 与插件 README。
-
-发布核验：[GitHub Actions 构建与发布通过](https://github.com/4965898/Jvedio/actions/runs/38750623522)，[发布页](https://github.com/4965898/Jvedio/releases/tag/6.0.0.0) 的 EXE、完整 ZIP 与 Connector ZIP 均已下载校验；完整包内外 EXE 一致，软件升级源已同步至 6.0.0.0。
-
-**2026-10-16 正式发布：Jvedio 6.0.0.1（Jvedio30.2）。** bus/db 刮削失败现在会写明「哪个源、哪一环、怎么办」：单个源失败自动尝试下一个源，全部失败时逐源列出原因；需要登录时提示在服务器 Headers 粘贴登录后的浏览器请求头，被 Cloudflare 拦截时提示更新 Cookie/UA。Headers 弹窗恢复并强化了填写指引（按 JavDB/JavBus 给针对性建议，不再依赖第三方字典）。同时修复并发批量刮削偶发的「集合已修改」异常、bus 回传 Referer 覆盖用户 Headers 的问题，异常日志现在记录完整堆栈。插件无变化（Connector 0.2.6）。下载和安装见 [6.0.0.1 发布说明](docs/releases/6.0.0.1.md)。
-
-发布核验：[GitHub Actions 构建与发布通过](https://github.com/4965898/Jvedio/actions/runs/38780691181)，[发布页](https://github.com/4965898/Jvedio/releases/tag/6.0.0.1) 的 EXE、完整 ZIP 与 Connector ZIP 均已下载校验；完整包内外 EXE 一致，软件升级源已同步至 6.0.0.1。
-
-**2026-10-21 正式发布：Jvedio 6.0.0.2（Jvedio30.3）与 Connector 0.3.0。** JavDB 等站点用户分享的影片清单现在可以作为清单长期保存：插件小窗口在“添加标记”下方新增“添加标签”多选下拉框，读取当前影片库的“我的标签”，也可直接输入新标签名（如片单标题）——保存时由桌面端在标签目录中自动创建。影片保存后在“我的标签”分区点击标签名，即可用与主库浏览相同的卡片界面随时调出完整清单；标签卡片上的“管理影片”按钮可搜索并勾选/取消关联。列表勾选统一保存与详情页免弹窗直接保存均携带已选标签并逐批回读确认；筛选器“标记”功能与校验保持不变，两者可同时使用。**本版需同时更新桌面端与插件**：旧桌面端会禁用标签选择并提示更新。下载和安装见 [6.0.0.2 发布说明](docs/releases/6.0.0.2.md) 与插件 README。
-
-发布核验：[GitHub Actions 构建与发布通过](https://github.com/4965898/Jvedio/actions/runs/39496190312)，[发布页](https://github.com/4965898/Jvedio/releases/tag/6.0.0.2) 的 EXE、完整 ZIP 与 Connector ZIP 均已下载校验；完整包内外 EXE 一致，软件升级源已同步至 6.0.0.2。
-
-**2026-11-05 正式发布：Jvedio 6.0.0.3（Jvedio30.4）与 Connector 0.3.1。** JavDB 改版把列表标题改为单行省略号，插件“＋Jvedio”卡片按钮原来挂在标题行尾，被 overflow:hidden 裁剪而“在页面里却看不见”；本版把按钮改挂到卡片日期旁，旧版无日期卡片自动回退标题行，番号提取、勾选与保存链路不变。同时把 JavDB 官方镜像域名 javdb570–575 纳入自动注入范围（官方镜像域名按编号轮换，新域名出现时需更新插件，轮换前可点一次工具栏图标经 activeTab 启用当前页）。**本版只需更新插件**：桌面端功能无变化，覆盖插件目录并在 chrome://extensions 重新加载即可生效。下载和安装见 [6.0.0.3 发布说明](docs/releases/6.0.0.3.md) 与插件 README。
-
-**2026-11-06 正式发布：Jvedio 6.0.0.4（Jvedio30.5）与 Connector 0.3.5。** 修复 JavDB 榜单与瀑布流滚动加载后“＋Jvedio”无法勾选、勾选意外丢失的问题；番号识别新增 MKBD-S03 等真实格式；榜单卡片按钮改挂到评分行旁。**本版只需更新插件**：桌面端功能无变化，覆盖插件目录并在 chrome://extensions 重新加载即可生效。下载和安装见 [6.0.0.4 发布说明](docs/releases/6.0.0.4.md) 与插件 README。
-
-**2026-11-13 正式发布：Jvedio 6.0.0.5（Jvedio30.6）与 Connector 0.4.0。** 本版为功能大版本：新增定时增量扫描+幂等刮削、演员资料自动补齐（JAVDatabase 主源 + MinnanoAV 备源，串行防风控，支持整个库一键补齐、强制覆写与同时保存头像开关）、JavDB 源网页/API 双模式、AvMoo/Javmenu 备胎源；演员界面全面优化——与影片一致的多选高亮、整卡点选与右键、全选本页、信息标签化展示（含鞋码）、按任意信息排序、去到顶部/底部、转换英文名与导出演员列表分档、任务按入队顺序显示。**本版需同时更新桌面端与插件**。下载和安装见 [6.0.0.5 发布说明](docs/releases/6.0.0.5.md) 与插件 README。
-
-**2026-11-17 正式发布：Jvedio 6.0.0.6（Jvedio30.7）。** 功能迭代版本：演员搜索支持英文名（日文/英文名任一命中）、接入 Gfriends 头像库（无本地头像时优先使用，已有头像不覆盖，可关闭）、重复演员合并工具（右键「合并到另一位」，支持多选批量，影片关联合并、空缺资料/评分/头像取自被合并者且不覆盖已填）、SubtitleCat 字幕下载（按番号查找，语言偏好可自定义，保存位置可选影片目录或指定文件夹，支持刮削后自动下载）、观看时长统计（统计页新增累计观看时长，播放次数自本版起正常累计）、文件夹选择全部升级为现代对话框。**本版只需更新桌面端**（Connector 无变化，沿用 0.4.0）。下载和安装见 [6.0.0.6 发布说明](docs/releases/6.0.0.6.md)。
-
-发布核验：[GitHub Actions 构建与发布通过](https://github.com/4965898/Jvedio/actions/runs/43312401407)，[发布页](https://github.com/4965898/Jvedio/releases/tag/6.0.0.5) 的 EXE、完整 ZIP 与 Connector ZIP 均已上传并确认（Connector ZIP 经 upload_url 手动上传；EXE 下载核验 FileVersion=6.0.0.5）；软件升级源已同步至 6.0.0.5。
-
-发布核验：[GitHub Actions 构建与发布通过](https://github.com/4965898/Jvedio/actions/runs/42113433856)，[发布页](https://github.com/4965898/Jvedio/releases/tag/6.0.0.4) 的 EXE、完整 ZIP 与 Connector ZIP 均已上传并确认（Connector ZIP 经 upload_url 手动上传）；软件升级源已同步至 6.0.0.4。
-
-发布核验：[GitHub Actions 构建与发布通过](https://github.com/4965898/Jvedio/actions/runs/41890224757)，[发布页](https://github.com/4965898/Jvedio/releases/tag/6.0.0.3) 的 EXE、完整 ZIP 与 Connector ZIP 均已下载校验；完整包内外 EXE 一致（SHA256 340EEF48…），软件升级源已同步至 6.0.0.3。
+Jvedio Connector 是独立的 Chrome 插件，支持在 JavBus、JavDB、JAVLibrary 的列表页勾选多个番号、详情页剪藏详细资料，连同页面图片一键保存到指定影片库，并可添加标签与标记。插件 ZIP 随 [GitHub Release](https://github.com/4965898/Jvedio/releases/latest) 发布，通过 Chrome 开发者模式加载；安装方法与功能范围见 [browser-extension/README.md](browser-extension/README.md)。
 
 ## 插件
 
