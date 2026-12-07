@@ -140,7 +140,9 @@ jobs:
 
           $tagCommit = git rev-list -n 1 "refs/tags/$tag"
           if ($tagCommit -ne $env:GITHUB_SHA) {
-            throw "Version $tag was already tagged at another commit. Bump AssemblyVersion."
+            # 版本号未升的推送（README/文档类）会走到这里：该版本已发布过，不算失败
+            Write-Host "Version $tag was already tagged at another commit ($tagCommit); nothing to publish for this push."
+            exit 0
           }
 
           $releaseIndex = gh release list --repo $env:GITHUB_REPOSITORY --limit 1000 --json tagName,isDraft | ConvertFrom-Json
